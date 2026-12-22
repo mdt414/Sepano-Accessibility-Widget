@@ -1,138 +1,190 @@
+/*
+ * Sepano brand: navy and mist dominate, greens only for emphasis.
+ * Never white text on green (2.0:1); navy on green is 6.9:1.
+ * Colours and font come from the variables on .asw-container (widget.css).
+ */
+
 .asw-menu {
     position: fixed;
     display: flex;
     flex-direction: column;
     left: 0;
     top: 0px;
-    box-shadow: 0px 0px 20px #00000080;
+    box-shadow: 0 0 24px rgba(11, 27, 40, .35);
     opacity: 1;
     transition: .3s;
     z-index: 500000;
     overflow: hidden;
-    background: #eff1f5;
+    background: var(--asw-mist);
     width: 500px;
     line-height: 1;
     font-size: 16px;
+    font-family: var(--asw-font);
     height: 100%;
-    letter-spacing: 0.015em;
+    letter-spacing: normal;
+    word-spacing: normal;
+}
+
+.asw-menu:focus {
+    outline: none;
+}
+
+/* Focus lands on the dialog when it opens: show it to keyboard users.
+   The panel touches the window edges, so the ring is drawn inside it: navy over the
+   Mist body (12.7:1), and a mint band over the navy header (9.3:1), for WCAG 2.4.13. */
+.asw-menu:focus-visible {
+    outline: 3px solid var(--asw-navy);
+    outline-offset: -3px;
+}
+
+.asw-menu:focus-visible .asw-menu-header {
+    box-shadow: inset 0 6px 0 var(--asw-mint), inset 6px 0 0 var(--asw-mint), inset -6px 0 0 var(--asw-mint);
 }
 
 .asw-menu * {
-    color: #000 !important;
+    color: var(--asw-navy) !important;
     font-family: inherit;
     padding: 0;
     margin: 0;
     line-height: 1 !important;
     letter-spacing: normal !important;
+    word-spacing: normal !important;
 }
+
+/* *** Header *** */
 
 .asw-menu-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 15px;
-    height: 55px;
+    padding: 10px 20px;
+    height: 64px;
     font-weight: 700 !important;
-    background-color: #0848ca !important;
+    background-color: var(--asw-navy) !important;
+    border-bottom: 3px solid var(--asw-green);
 }
 
 .asw-menu-title {
-    font-size: 16px !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
     color: #fff !important;
 }
 
 .asw-menu-header svg {
-    fill: #0848ca !important;
-    width: 24px !important;
-    height: 24px !important;
-    min-width: 24px !important;
-    min-height: 24px !important;
-    max-width: 24px !important;
-    max-height: 24px !important;
+    fill: #fff !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    min-height: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
 }
 
-.asw-menu-header > div {
+.asw-menu-actions {
     display: flex;
+    gap: 10px;
 }
 
 .asw-menu-reset,
 .asw-menu-close {
-    padding: 5px !important;
+    /* 22px icon + 2 × 11px = 44px target (WCAG 2.5.5 AAA) */
+    padding: 11px !important;
     margin: 0 !important;
-    background: white !important;
+    background: rgba(255, 255, 255, .1) !important;
     cursor: pointer !important;
     border-radius: 50% !important;
-    transition: opacity .3s ease !important;
+    transition: background-color .2s ease !important;
     border: 0 !important;
     box-shadow: none !important;
     outline: none !important;
-}
-
-.asw-menu-reset-footer-btn {
-    border-radius: 5px !important;
-    width: 100% !important;
-    font-size: 15px !important;
-    font-weight: 600 !important;
-    padding: 15px !important;
-    background: #0848ca !important;
-    color: #fff !important;
+    line-height: 0 !important;
 }
 
 .asw-menu-reset:hover,
-.asw-menu-close:hover,
-.asw-menu-reset:focus,
-.asw-menu-close:focus,
-.asw-menu-reset-footer-btn:hover,
-.asw-menu-reset-footer-btn:focus {
-    outline: 3px solid hsla(0,0%,100%,.4) !important;
+.asw-menu-close:hover {
+    background: rgba(255, 255, 255, .2) !important;
 }
 
+.asw-menu-reset:focus-visible,
+.asw-menu-close:focus-visible {
+    outline: 3px solid var(--asw-mint) !important;
+    outline-offset: 2px;
+}
+
+/* *** Footer reset button: the main action, navy text on Sepano green *** */
+
+.asw-menu-reset-footer-btn {
+    border-radius: 12px !important;
+    width: 100% !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    padding: 16px !important;
+    background: var(--asw-green) !important;
+    color: var(--asw-deep-navy) !important;
+    line-height: 1 !important;
+}
+
+.asw-menu-reset.asw-menu-reset-footer-btn:hover {
+    background: var(--asw-mint) !important;
+}
+
+.asw-menu-reset.asw-menu-reset-footer-btn:focus-visible {
+    outline: 3px solid var(--asw-navy) !important;
+    outline-offset: 3px;
+}
+
+/* *** Cards *** */
+
 .asw-card {
-    margin: 0 15px 20px;
+    margin: 0 20px 24px;
 }
 
 .asw-card-title {
     font-size: 14px !important;
-    padding: 15px 0;
-    font-weight: 600 !important;
-    opacity: 0.8;
+    padding: 0 0 12px;
+    font-weight: 700 !important;
+    /* Navy, not Slate: Slate on Mist is 4.6:1, below the 7:1 of WCAG 1.4.6 (AAA). */
+    color: var(--asw-navy) !important;
 }
 
 .asw-menu .asw-select {
     width: 100% !important;
-    padding: 0px 15px!important;
+    padding: 0px 16px !important;
     font-size: 16px !important;
     font-family: inherit !important;
     font-weight: 600 !important;
-    border-radius: 45px !important;
+    border-radius: 12px !important;
     background: #fff !important;
-    border: none !important;
-    min-height: 45px !important;
-    max-height: 45px !important;
-    height: 45px !important;
-    color: inherit !important;
+    border: 1px solid var(--asw-border) !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    height: 48px !important;
+    color: var(--asw-navy) !important;
+    cursor: pointer;
 }
 
 .asw-items {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 12px;
 }
+
+/* *** Tool buttons *** */
 
 .asw-btn {
     aspect-ratio: 6 / 5;
     border-radius: 12px;
-    padding: 0 15px;
+    padding: 0 12px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-direction: column;
     text-align: center;
-    color: #333;
     font-size: 16px !important;
     background: #fff !important;
-    border: 2px solid transparent !important;
-    transition: border-color 0.2s ease;
+    border: 1px solid var(--asw-border) !important;
+    box-shadow: inset 0 0 0 1px transparent;
+    transition: border-color .2s ease, background-color .2s ease;
     cursor: pointer;
     word-break: break-word;
     gap: 10px;
@@ -141,31 +193,89 @@
     height: auto !important;
 }
 
-.asw-btn .asw-translate,
-.asw-adjust-font .asw-label div {
+.asw-btn[hidden] {
+    display: none !important;
+}
+
+.asw-btn svg {
+    fill: var(--asw-navy) !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    max-width: 32px !important;
+    max-height: 32px !important;
+}
+
+.asw-btn .asw-translate {
     font-size: 14px !important;
     font-weight: 600 !important;
+    line-height: 1.5 !important;
 }
 
-.asw-plus,
-.asw-minus {
-    background-color: #eff1f5 !important;
-    border: 2px solid transparent;
-    transition: border .2s ease;
+.asw-btn:hover {
+    border-color: var(--asw-slate) !important;
 }
 
-
-.asw-plus:hover,
-.asw-minus:hover {
-    border-color: #0848ca !important;
+/* Selected: green border and tint, plus a navy check badge (the badge carries the contrast). */
+.asw-btn.asw-selected {
+    border-color: var(--asw-green) !important;
+    background: var(--asw-tint) !important;
+    box-shadow: inset 0 0 0 1px var(--asw-green);
 }
 
-.asw-amount {
-    font-size: 18px !important;
-    font-weight: 600 !important;
+.asw-btn.asw-selected svg {
+    fill: var(--asw-navy) !important;
 }
 
-.asw-adjust-font svg{
+.asw-btn.asw-selected:after {
+    content: '';
+    display: inline-block;
+    background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2224px%22%20viewBox%3D%220%20-960%20960%20960%22%20width%3D%2224px%22%20fill%3D%22%2369EBAD%22%3E%3Cpath%20d%3D%22M382-240%20154-468l57-57%20171%20171%20367-367%2057%2057-424%20424Z%22%2F%3E%3C%2Fsvg%3E');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-origin: content-box;
+    position: absolute;
+    top: 8px;
+    inset-inline-end: 8px;
+    background-color: var(--asw-navy) !important;
+    padding: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 100%;
+}
+
+.asw-btn:focus-visible,
+.asw-adjust-font .asw-plus:focus-visible,
+.asw-adjust-font .asw-minus:focus-visible,
+.asw-menu .asw-select:focus-visible {
+    outline: 3px solid var(--asw-navy) !important;
+    outline-offset: 2px;
+}
+
+/* *** Font size *** */
+
+.asw-adjust-font {
+    background: #fff;
+    border: 1px solid var(--asw-border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+}
+
+.asw-adjust-font .asw-label {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin: 0;
+}
+
+.asw-adjust-font .asw-label svg {
+    margin-inline-end: 12px;
+}
+
+.asw-adjust-font svg {
+    fill: var(--asw-navy) !important;
     width: 24px !important;
     height: 24px !important;
     min-width: 24px !important;
@@ -174,107 +284,97 @@
     max-height: 24px !important;
 }
 
-.asw-btn svg {
-    width: 34px !important;
-    height: 34px !important;
-    min-width: 34px !important;
-    min-height: 34px !important;
-    max-width: 34px !important;
-    max-height: 34px !important;
-}
-
-.asw-btn:hover,
-.asw-btn.asw-selected {
-    border-color: #0848ca !important;
-}
-
-.asw-btn.asw-selected svg,
-.asw-btn.asw-selected span {
-    fill: #0848ca !important;
-    color: #0848ca !important;
-}
-
-.asw-btn.asw-selected:after {
-    content: '';
-    display: inline-block;
-    background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2224px%22%20viewBox%3D%220%20-960%20960%20960%22%20width%3D%2224px%22%20fill%3D%22%23fff%22%3E%3Cpath%20d%3D%22M382-240%20154-468l57-57%20171%20171%20367-367%2057%2057-424%20424Z%22%2F%3E%3C%2Fsvg%3E');
-    background-size: contain;
-    background-repeat: no-repeat;
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background-color: #0848ca!important;
-    color: #fff;
-    padding: 6px;
-    font-size: 10px;
-    width: 18px;
-    height: 18px;
-    border-radius: 100%;
-    line-height: 6px;
-}
-
-.asw-footer {
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #fff;
-    padding: 20px;
-    text-align: center;
-    border-top: 2px solid #eff1f5;
-}
-
-.asw-footer a {
-    font-size: 16px !important;
-    text-decoration: none !important;
-    color: #000 !important;
-    background: transparent !important;
-    font-weight: 600 !important;
-}
-
-.asw-footer a:hover,
-.asw-footer a:hover span {
-    color: #0848ca!important;
-}
-
-.asw-menu-content {
-    flex: 1;
-    overflow-y: scroll;
-    overflow-x: hidden;
-    padding: 30px 0 15px;
-}
-
-.asw-adjust-font {
-    background: #fff;
-    padding: 20px;
-    margin-bottom: 20px;
-}
-
-.asw-adjust-font .asw-label {
-    display: flex;
-    justify-content: flex-start;
-}
-
 .asw-adjust-font > div {
     display: flex;
     justify-content: space-between;
-    margin-top: 20px;
+    margin-top: 18px;
     align-items: center;
     font-size: 15px;
 }
 
 .asw-adjust-font .asw-label div {
     font-size: 15px !important;
+    font-weight: 600 !important;
 }
 
-.asw-adjust-font div[role="button"] {
-    background: #eff1f5 !important;
+.asw-adjust-font .asw-plus,
+.asw-adjust-font .asw-minus {
+    background: var(--asw-mist) !important;
+    border: 1px solid var(--asw-border) !important;
     border-radius: 50%;
-    width: 36px;
-    height: 36px;
+    /* 44px: WCAG 2.5.5 (AAA) target size */
+    width: 44px;
+    height: 44px;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease;
+}
+
+.asw-adjust-font .asw-plus:hover,
+.asw-adjust-font .asw-minus:hover {
+    background: var(--asw-tint) !important;
+    border-color: var(--asw-green) !important;
+}
+
+.asw-amount {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+}
+
+/* *** Text colour *** */
+
+.asw-swatch {
+    /* 44px: WCAG 2.5.5 (AAA) target size */
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--asw-swatch) !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: box-shadow .2s ease;
+}
+
+.asw-adjust-font .asw-swatch svg {
+    display: none;
+    fill: #fff !important;
+}
+
+/* Selected: a navy ring outside a white gap, plus a check mark (not colour alone). */
+.asw-swatch.asw-selected {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--asw-navy);
+}
+
+.asw-adjust-font .asw-swatch.asw-selected svg {
+    display: block;
+}
+
+.asw-swatch:hover {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--asw-green);
+}
+
+.asw-swatch.asw-selected:hover {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--asw-navy);
+}
+
+.asw-swatch:focus-visible {
+    outline: 3px solid var(--asw-navy) !important;
+    outline-offset: 9px;
+}
+
+/* *** Layout *** */
+
+.asw-menu-content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 24px 0 8px;
 }
 
 .asw-overlay {
@@ -284,6 +384,7 @@
     width: 100%;
     height: 100%;
     z-index: 10000;
+    background: rgba(11, 27, 40, .2);
 }
 
 @media only screen and (max-width: 560px) {
@@ -295,6 +396,19 @@
 @media only screen and (max-width: 420px) {
     .asw-items {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.5rem;
+        gap: 8px;
+    }
+
+    .asw-card {
+        margin: 0 14px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .asw-menu,
+    .asw-btn,
+    .asw-adjust-font .asw-plus,
+    .asw-adjust-font .asw-minus {
+        transition: none !important;
     }
 }

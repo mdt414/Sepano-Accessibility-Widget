@@ -7,8 +7,10 @@ export const highlightLinksConfig: IToolConfig = {
     selector: `html`,
     childrenSelector: LINKS_SELECTORS,
     styles: {
-        'outline': '2px solid #0048ff',
-        'outline-offset': '2px'
+        // Sepano green ring around a deep navy ring: visible on light and dark pages.
+        'outline': '3px solid #3FCF8A',
+        'outline-offset': '2px',
+        'box-shadow': '0 0 0 2px #0B1B28'
     }
 }
 

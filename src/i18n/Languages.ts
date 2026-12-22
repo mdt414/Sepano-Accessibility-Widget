@@ -1,71 +1,65 @@
-export const LANGUAGES: ILanguage[] = [
-  { code: "am", label: "አማርኛ (Amharic)" },
-  { code: "ar", label: "العربية (Arabic)" },
-  { code: "bg", label: "български (Bulgarian)" },
-  { code: "bn", label: "বাংলা (Bengali)" },
-  { code: "ca", label: "Català (Catalan)" },
-  { code: "cs", label: "čeština (Czech)" },
-  { code: "da", label: "Danish (Denmark)" },
-  { code: "de", label: "Deutsch (German)" },
-  { code: "el", label: "Ελληνικά (Greek)" },
-  { code: "en", label: "English (English)" },
-  { code: "es", label: "Español (Spanish)" },
-  { code: "fa", label: "فارسی (Persian)" },
-  { code: "fi", label: "suomi (Finnish)" },
-  { code: "fil", label: "Tagalog (Filipno)" },
-  { code: "fr", label: "Français (French)" },
-  { code: "he", label: "עברית (Hebrew)" },
-  { code: "hi", label: "हिन्दी (Hindi)" },
-  { code: "hr", label: "Hrvatski (Croatian)" },
-  { code: "hu", label: "Magyar (Hungarian)" },
-  { code: "id", label: "Bahasa Indonesia (Indonesian)" },
-  { code: "it", label: "Italiano (Italian)" },
-  { code: "ja", label: "日本語 (Japanese)" },
-  { code: "ka", label: "ქართული (Georgian)" },
-  { code: "kn", label: "ಕನ್ನಡ (Kannada)" },
-  { code: "ko", label: "한국어 (Korean)" },
-  { code: "ku", label: "Kurdî (Kurdish)" },
-  { code: "lb", label: "Lëtzebuergesch (Luxembourgish)" },
-  { code: "ml", label: "മലയാളം (Malayalam)" },
-  { code: "mn", label: "Монгол (Mongolian)" },
-  { code: "ms", label: "Bahasa Malaysia (Malay)" },
-  { code: "my", label: "မြန်မာ (Burmese)" },
-  { code: "nl", label: "Nederlands (Dutch)" },
-  { code: "no", label: "Norsk (Norwegian)" },
-  { code: "pa", label: "ਪੰਜਾਬੀ (Punjabi)" },
-  { code: "pl", label: "Polski (Polish)" },
-  { code: "pt", label: "Português (Portuguese)" },
-  { code: "ro", label: "Română (Romanian)" },
-  { code: "ru", label: "Русский (Russian)" },
-  { code: "si", label: "Slovenščina (Slovene)" },
-  { code: "sk", label: "slovenčina (Slovak)" },
-  { code: "sl", label: "slovenščina (Slovenian)" },
-  { code: "sr", label: "Srpski (Serbian)" },
-  { code: "sr-SP", label: "Српски (Serbian Cyrillic)" },
-  { code: "sv", label: "Svenska (Swedish)" },
-  { code: "sw", label: "Kiswahili (Swahili)" },
-  { code: "ta", label: "தமிழ் (Tamil)" },
-  { code: "te", label: "తెలుగు (Telugu)" },
-  { code: "th", label: "ไทย (Thai)" },
-  { code: "tr", label: "Türkçe (Turkish)" },
-  { code: "ur", label: "اردو (Urdu)" },
-  { code: "vi", label: "Tiếng Việt (Vietnamese)" },
-  { code: "zh-Hans", label: "简体中文 (Simplified Chinese)" },
-  { code: "zh-Hant", label: "繁體中文 (Traditional Chinese)" }
-];
-
-const locales = LANGUAGES.map(lang => lang.code);
 export interface ILanguage {
   code: string;
   label: string;
 }
 
-export const LANGUAGE_DICTIONARY: Record<string, ILanguage> = {};
+/** Menu languages. Persian is the default; English is the only other option. */
+export const LANGUAGES: ILanguage[] = [
+  { code: "fa", label: "فارسی" },
+  { code: "en", label: "English" }
+];
 
-// @ts-expect-error"
-export async function loadLanguages() {
-  for (const locale of locales) {
-    // @ts-expect-error"
-    LANGUAGE_DICTIONARY[locale] = (await import(`../locales/${locale}.json`)).default;
+export const DEFAULT_LANGUAGE = "fa";
+
+/** Languages whose menu must be laid out right to left. */
+const RTL_LANGUAGES = ["ar", "fa", "he", "ur"];
+
+/**
+ * Languages written in a cursive (joined) script. Extra letter spacing pulls
+ * their letters apart, and Latin dyslexia fonts have no glyphs for them.
+ */
+const CURSIVE_SCRIPT_LANGUAGES = ["ar", "fa", "ur", "ps", "sd", "ug", "ckb"];
+
+/**
+ * Turn any language tag (e.g. "fa-IR", "EN_us") into one of the codes in
+ * LANGUAGES, or undefined when we have no translation for it.
+ */
+export function resolveLanguage(input?: string | null): string | undefined {
+  if (!input) {
+    return undefined;
   }
+
+  const parts = String(input).trim().replace(/_/g, "-").toLowerCase().split("-");
+
+  for (let i = parts.length; i > 0; i--) {
+    const candidate = parts.slice(0, i).join("-");
+
+    const match = LANGUAGES.find(lang => lang.code.toLowerCase() === candidate);
+    if (match) {
+      return match.code;
+    }
+  }
+
+  return undefined;
+}
+
+function baseLanguage(lang?: string | null): string {
+  return String(lang || "").trim().toLowerCase().split(/[-_]/)[0];
+}
+
+export function isRTL(lang?: string | null): boolean {
+  return RTL_LANGUAGES.includes(baseLanguage(lang));
+}
+
+export function isCursiveScript(lang?: string | null): boolean {
+  return CURSIVE_SCRIPT_LANGUAGES.includes(baseLanguage(lang));
+}
+
+export const LANGUAGE_DICTIONARY: Record<string, Record<string, string>> = {};
+
+export async function loadLanguages() {
+  await Promise.all(LANGUAGES.map(async ({ code }) => {
+    // esbuild bundles every file matched by this template, so no request is made at runtime.
+    LANGUAGE_DICTIONARY[code] = (await import(`../locales/${code}.json`)).default;
+  }));
 }

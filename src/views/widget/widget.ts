@@ -1,29 +1,31 @@
-// @ts-ignore
 import template from "./widget.html";
 import css from "./widget.css";
-import { openMenu } from "../menu/menu";
+import addStylesheet from "@/utils/addStylesheet";
+import { toggleMenu } from "../menu/menu";
 import translateWidget from "../menu/translateWidget";
 
-import {
-    pluginConfig
-} from "@/globals/pluginConfig";
+import { pluginConfig } from "@/globals/pluginConfig";
+
+const DEFAULT_SIZE = 58;
+const MIN_SIZE = 44;
+const DEFAULT_OFFSET = 20;
 
 export let $widget: HTMLElement;
 
 export function renderWidget() {
     $widget = document.createElement("div");
     $widget.classList.add("asw-container");
-    $widget.innerHTML = `<style>${css}</style>${template}`;
+    // Styles go in <head>: a <style> inside <div> fails W3C markup validation.
+    addStylesheet({ id: "asw-widget-style", css });
+    $widget.innerHTML = template;
 
-    const $btn: HTMLElement = $widget.querySelector(".asw-menu-btn");
+    const $btn = $widget.querySelector<HTMLElement>(".asw-menu-btn")!;
+    $btn.style.setProperty("--asw-size", `${getButtonSize()}px`);
     Object.assign($btn.style, getButtonStyle());
-    
-    $btn?.addEventListener("click", (event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        event.stopImmediatePropagation();
 
-        openMenu();
+    $btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        toggleMenu();
     });
 
     translateWidget();
@@ -33,16 +35,30 @@ export function renderWidget() {
     return $widget;
 }
 
-function getButtonStyle() {
-    const {
-        position = "bottom-left",
-        offset = [20, 20]
-    } = pluginConfig;
+function getButtonSize(): number {
+    const size = Number(pluginConfig.size);
+    if (!Number.isFinite(size) || size <= 0) {
+        return DEFAULT_SIZE;
+    }
 
-    const [offsetX = 20, offsetY = 25] = offset;
+    // At least 44px: WCAG 2.5.5 (AAA) target size.
+    return Math.min(Math.max(size, MIN_SIZE), 200);
+}
 
-    const centerY = `calc(50% - 27.5px - ${offsetY}px)`; // 55px / 2 = 27.5
-    const centerX = `calc(50% - 27.5px - ${offsetX}px)`;
+function toOffset(value: unknown): number {
+    const number = Number(value);
+    return Number.isFinite(number) ? number : DEFAULT_OFFSET;
+}
+
+function getButtonStyle(): Partial<CSSStyleDeclaration> {
+    const position = pluginConfig.position || "bottom-left";
+    const [rawX, rawY] = Array.isArray(pluginConfig.offset) ? pluginConfig.offset : [];
+    const offsetX = toOffset(rawX);
+    const offsetY = toOffset(rawY ?? rawX);
+    const half = getButtonSize() / 2;
+
+    const centerY = `calc(50% - ${half}px - ${offsetY}px)`;
+    const centerX = `calc(50% - ${half}px - ${offsetX}px)`;
 
     switch (position) {
         case "bottom-right":
@@ -93,5 +109,3 @@ function getButtonStyle() {
             };
     }
 }
-
-
