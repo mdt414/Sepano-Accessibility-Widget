@@ -1,20 +1,37 @@
 import { injectToolCSS } from "../utils/cssGenerator";
 import IToolConfig from "../types/IToolConfig";
-import { ALL_ELEMENT_SELECTORS, TEXT_SELECTORS } from "../enum/Selectors";
+import { ALL_ELEMENT_SELECTORS } from "../enum/Selectors";
+import { pluginConfig } from "@/globals/pluginConfig";
+import { isCursivePage } from "@/i18n/pageLanguage";
 
 export const readableFontConfig: IToolConfig = {
     id: "readable-font",
     selector: `html`,
-    childrenSelector: [...ALL_ELEMENT_SELECTORS, ...TEXT_SELECTORS],
+    childrenSelector: ALL_ELEMENT_SELECTORS,
     styles: {
-        'font-family': 'OpenDyslexic3,Comic Sans MS,Arial,Helvetica,sans-serif'
-    },
-    css: `@font-face {font-family: OpenDyslexic3;src: url("https://website-widgets.pages.dev/fonts/OpenDyslexic3-Regular.woff") format("woff"), url("https://website-widgets.pages.dev/fonts/OpenDyslexic3-Regular.ttf") format("truetype");}`
+        'font-family': '"OpenDyslexic","Comic Sans MS",Arial,Helvetica,sans-serif'
+    }
+};
+
+function getFontFace(): string {
+    if (!pluginConfig.fontUrl) {
+        return "";
+    }
+
+    // Percent-encode characters that could end the CSS string early.
+    const url = pluginConfig.fontUrl.replace(/["\\\n\r]/g, encodeURIComponent);
+
+    return `@font-face{font-family:"OpenDyslexic";src:url("${url}") format("woff2");font-display:swap;}`;
 }
 
-export default function readableFont(enable=false) {
+/**
+ * OpenDyslexic only covers Latin script. On pages in Persian, Arabic or Urdu it
+ * would replace the site's own font with Arial, so it is not applied there.
+ */
+export default function readableFont(enable = false) {
     injectToolCSS({
         ...readableFontConfig,
-        enable
-    })
+        css: getFontFace(),
+        enable: enable && !isCursivePage()
+    });
 }

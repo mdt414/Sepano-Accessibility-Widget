@@ -1,3 +1,22 @@
+/* Sepano palette (see the Sepano brand guide) */
+.asw-container {
+    --asw-green: #3FCF8A;
+    --asw-mint: #69EBAD;
+    --asw-navy: #182F3F;
+    --asw-deep-navy: #0B1B28;
+    --asw-slate: #577389;
+    --asw-mist: #F1F6F4;
+    --asw-border: #D6E1DC;
+    --asw-tint: #E6F8EF;
+    /* Yekan Bakh is used when the site loads it (it is licensed per site, so it is not bundled). */
+    --asw-font: "Yekan Bakh", Inter, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+}
+
+/* The FaNum cut draws every digit in Persian, so it is only used when the menu is in Persian. */
+.asw-container [lang|="fa"] {
+    --asw-font: "Yekan Bakh FaNum", "Yekan Bakh", Inter, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+}
+
 .asw-widget,
 .asw-menu {
     -webkit-user-select: none;
@@ -18,48 +37,73 @@
     z-index: 500000;
     left: 30px;
     bottom: 30px;
-    box-shadow: 0 5px 15px 0 rgb(37 44 97 / 15%), 0 2px 4px 0 rgb(93 100 148 / 20%);
     transition: transform .2s ease;
     border-radius: 50%;
     align-items: center;
     justify-content: center;
-    width: 58px;
-    height: 58px;
+    width: var(--asw-size, 58px);
+    height: var(--asw-size, 58px);
     display: flex;
     cursor: pointer;
-    border: 3px solid white !important;
-    outline: 5px solid #0048ff!important;
+    padding: 0 !important;
+    margin: 0;
+    font: inherit;
+    line-height: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    border: 0 !important;
+    outline: none !important;
+    box-shadow: none !important;
     text-decoration: none !important;
-    background: rgb(50,108,255) !important;
-    background: linear-gradient(96deg, rgba(50,108,255,1) 0%, rgba(0,72,255,1) 100%) !important;
+    background: transparent !important;
 }
 
-.asw-menu-btn svg {
-    width: 36px;
-    height: 36px;
-    min-height: 36px;
-    min-width: 36px;
-    max-width: 36px;
-    max-height: 36px;
+.asw-menu-btn .asw-menu-btn-hex {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
     background: transparent !important;
+    filter: drop-shadow(0 4px 10px rgba(11, 27, 40, .28));
+}
+
+.asw-menu-btn .asw-hex {
+    fill: var(--asw-navy);
+    stroke: var(--asw-green);
+    stroke-width: 16px;
+    transition: fill .2s ease;
 }
 
 .asw-menu-btn:hover {
     transform: scale(1.05);
 }
 
-@media only screen and (max-width: 768px) {
-    .asw-menu-btn {
-        width: 42px;
-        height: 42px;
+.asw-menu-btn:hover .asw-hex,
+.asw-menu-btn[aria-expanded="true"] .asw-hex {
+    fill: var(--asw-deep-navy);
+}
+
+/* Keyboard focus: a navy ring inside a mint ring stays visible on light and dark pages. */
+.asw-menu-btn:focus-visible {
+    outline: 3px solid var(--asw-navy) !important;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 9px var(--asw-mint) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .asw-menu-btn,
+    .asw-menu-btn .asw-hex {
+        transition: none;
     }
 
-    .asw-menu-btn svg {
-        width: 26px;
-        height: 26px;
-        min-height: 26px;
-        min-width: 26px;
-        max-width: 26px;
-        max-height: 26px;
+    .asw-menu-btn:hover {
+        transform: none;
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .asw-menu-btn {
+        /* Smaller on phones, but never under 44px (WCAG 2.5.5 AAA). */
+        width: max(44px, calc(var(--asw-size, 58px) * 0.8));
+        height: max(44px, calc(var(--asw-size, 58px) * 0.8));
     }
 }

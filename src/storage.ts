@@ -1,30 +1,33 @@
 import { getCookie, setCookie } from "./utils/cookies";
 
-export function saveStorageData(key, value) {
+export function saveStorageData(key: string, value: unknown) {
     const jsonValue = JSON.stringify(value);
 
     try {
         localStorage.setItem(key, jsonValue);
-    } catch (e) {
-        console.error(e);
-        setCookie(key, jsonValue);
+    } catch {
+        // localStorage can be blocked (privacy modes, sandboxed iframes): fall back to a cookie.
+        setCookie(key, jsonValue, 365);
     }
 }
 
-export function getStorageData(key) {
-    let data;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- parsed JSON is validated by the caller
+export function getStorageData(key: string): any {
+    let data: string | null;
 
     try {
         data = localStorage.getItem(key);
-    } catch (e) {
-        console.error(e);
+    } catch {
         data = getCookie(key);
+    }
+
+    if (!data) {
+        return {};
     }
 
     try {
         return JSON.parse(data);
-    } catch (e) {
-        console.error(e);
+    } catch {
         return {};
     }
 }

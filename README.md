@@ -1,41 +1,174 @@
-# 👩‍🦽 Sienna: Accessibility Widget for Websites
+# Sepano Accessibility Widget
 
 ![Banner Image](banner.png)
 
-[![GitHub license](https://img.shields.io/github/license/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/blob/master/LICENSE)
-[![GitHub release](https://img.shields.io/github/v/release/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/releases)
-[![GitHub issues](https://img.shields.io/github/issues/bennyluk/Sienna-Accessibility-Widget)](https://github.com/bennyluk/Sienna-Accessibility-Widget/issues)
+An accessibility menu for websites. Visitors can enlarge text, change spacing,
+switch color filters and turn on reading aids. Their choices are saved in the
+browser and applied on every page.
 
-Sienna: accessibility widget for websites. easy to install, just copy and paste the plugin. Fast performance with lightweight plugin (~30kb).
+The widget makes no requests to other servers: the script, the translations
+and the dyslexia font are all served from your own site.
 
-## 🎉 Getting Started
-[View Demo](https://accessibility-widget.pages.dev)
+## Features
 
-[Install the plugin quickly with just a copy and paste](https://accessibility-widget.pages.dev/#setup)
+- **Content:** font size (50–200%), bold text, line height, text spacing,
+  dyslexia font, highlighted links and headings.
+- **Text color:** five text colours (black, blue, green, red, purple), each
+  at least 8:1 on white. Links keep their own colour. It cannot be combined
+  with dark or light contrast, which set their own text colour.
+- **Color:** monochrome, low and high saturation, high contrast, light and
+  dark contrast.
+- **Tools:** big cursor, stop animations, reading guide (mouse, pen and touch).
+- **Persian and English menus.** Persian is the default and is laid out right
+  to left. The site picks the language; visitors can only switch it when the
+  site allows it.
+- **Persian/Arabic-aware:** on pages in a joined script, "text spacing" widens
+  the space between words instead of between letters (which would break the
+  joins), and the Latin-only dyslexia font is not offered.
+- **Accessible itself:** the menu is a keyboard-operable dialog (focus moves
+  into it, Tab stays inside, Escape closes it), toggles announce their on/off
+  state, and the font size change is announced to screen readers. See
+  [Standards](#standards).
 
-## 🚀 Features
+## Standards
 
-✅ **Multilingual Support**: Supports multiple languages to ensure a seamless user experience for all users.
+Checked on Persian and English pages, with the menu closed and open:
 
-✅ **Dyslexia Font**:  Dyslexia font to make reading easier for dyslexic users.
+- **WCAG 2.2 AAA:** no violations in axe-core (including 7:1 contrast and
+  44×44px targets); Lighthouse accessibility score 100. Focus is always
+  visible, and every option says whether it is on.
+- **W3C markup and CSS:** the widget's rendered HTML and all the CSS it adds
+  (its own and the page tools') validate without errors. Its styles go in
+  `<head>`, not inside the page body.
+- **Mobile:** works down to 320px wide (and at 400% zoom): the menu fills the
+  screen and scrolls, with no horizontal scrolling.
+- **Privacy and HTTPS:** no requests to other servers, no tracking.
 
-✅ **Adjustable Font Size and Highlighting Text**: Users can easily adjust the font size and highlight text to their liking, making it easier to read content.
+These cover the technology items of the UN E-Government Survey (EGDI/OSI and
+LOSI: accessibility, markup and display standards, mobile, browser
+compatibility). They are about the widget only: a site is judged on its own
+content too, and a widget does not make an inaccessible page conform.
 
-✅ **Color Adjustments, Contrast, Saturation, and Monochrome**: Allows users to customize the color scheme of your website, making it easier for them to read and navigate.
+Not included: text-to-speech. Browsers and Windows have no built-in Persian
+voice, so it would need a Persian speech service on your own server.
 
-✅ **Reading Guide, Stop Animations, and Big Cursor**: Helpful tools like a reading guide, the ability to stop animations, and a big cursor to make browsing your website easier for users with visual impairments.
+Supported browsers: current Chrome, Edge, Firefox and Safari (focus rings
+need Safari 15.4 or later).
 
-## 📌 TODO
+## Look and fonts
 
-- Accessibility Profiles
-- Screen Reader
-- Voice Navigation
-- Position of Button
-- Inject Icon in code
-- Support More Languages
+The widget follows the Sepano brand guidelines: a navy hexagon button with a
+green edge, a navy menu header, Mist background, white cards, and Sepano
+green for selected options and the main action. Colours are CSS variables on
+`.asw-container` (see `src/views/widget/widget.css`); every text/background
+pair meets WCAG AAA (7:1 or more).
 
-## 🤝 Contributing
-We welcome contributions from anyone who is interested in improving this. If you would like to contribute, please fork the repository and submit a pull request. ❤️
+The menu uses **Yekan Bakh** when the page has loaded it (the **FaNum** cut,
+with Persian digits, when the menu is in Persian), then Inter, then the
+system font. Yekan Bakh is a commercial font licensed per site, so it
+is **not bundled**: on Sepano sites that already load it (under the family
+name `Yekan Bakh FaNum` or `Yekan Bakh`), the widget picks it up automatically.
 
-## 🎓 License
-Sienna is released under the MIT License
+## Installation
+
+Build the widget (see [Development](#development)) and copy the whole `dist/`
+folder to your site, keeping `fonts/` next to the script:
+
+```
+/assets/sepano/sepano-accessibility.umd.js
+/assets/sepano/fonts/OpenDyslexic-Regular.woff2
+```
+
+Then add the script to your pages:
+
+```html
+<script src="/assets/sepano/sepano-accessibility.umd.js" defer></script>
+```
+
+The widget adds `<style>` elements to `<head>` and sets a few inline styles.
+If your site sends a Content-Security-Policy, `style-src` must allow them
+(for example `'unsafe-inline'`).
+
+### Options
+
+Set options as `data-asw-*` attributes on the script tag:
+
+| Attribute | Default | Description |
+| --- | --- | --- |
+| `data-asw-lang` | `fa` | Menu language: `fa` (Persian) or `en` (English). |
+| `data-asw-allow-language-change` | not set (off) | Add it (or set it to `true`) to show a language list in the menu so visitors can switch between Persian and English. Off: the list is hidden and the menu always uses `data-asw-lang`. |
+| `data-asw-position` | `bottom-left` | `bottom-left`, `bottom-right`, `bottom-center`, `top-left`, `top-right`, `top-center`, `center-left`, `center-right` |
+| `data-asw-offset` | `20,20` | Distance from the screen edges in px, as `x,y` (one value sets both). |
+| `data-asw-size` | `58` | Button size in px (44–200; never below 44px, the WCAG AAA target size). |
+| `data-asw-font-url` | `fonts/OpenDyslexic-Regular.woff2` next to the script | Where the dyslexia font is served from. |
+
+Example for a Persian site (Persian menu, no language list):
+
+```html
+<script src="/assets/sepano/sepano-accessibility.umd.js" defer
+        data-asw-position="bottom-right"
+        data-asw-offset="24,24"></script>
+```
+
+Example for an English site where visitors may switch to Persian:
+
+```html
+<script src="/assets/sepano/sepano-accessibility.umd.js" defer
+        data-asw-lang="en"
+        data-asw-allow-language-change></script>
+```
+
+The page's own `<html lang>` does not change the menu language. It is still
+read to adapt tools to Persian/Arabic text (see above).
+
+### JavaScript API
+
+Once started, the widget exposes `window.SepanoPlugin`:
+
+```js
+window.SepanoPlugin.changeLanguage("en"); // "fa" or "en"; works even when the list is hidden
+window.SepanoPlugin.openMenu();
+window.SepanoPlugin.closeMenu();
+window.SepanoPlugin.reset(); // clear the visitor's settings
+```
+
+### Using it as a module
+
+The ESM and CommonJS builds do not start anything on import, so they are safe
+to import in server-side-rendered apps. Call `init()` in the browser:
+
+```js
+import { init } from "sepano-accessibility-widget";
+
+init({
+  position: "bottom-right",
+  fontUrl: "/fonts/OpenDyslexic-Regular.woff2" // serve this file yourself
+});
+```
+
+`init()` accepts the same options as the attributes above (`lang`,
+`allowLanguageChange`, `position`, `offset`, `size`, `fontUrl`) and returns a promise of the
+`SepanoPlugin` API. Calling it more than once adds only one widget.
+
+## Development
+
+```bash
+npm ci
+npm run watch      # rebuild the <script> build on change
+npm run build      # build dist/ (all formats, minified)
+npm run lint
+npm run typecheck
+npm run check      # lint + typecheck + build, as in CI
+```
+
+Translations are in `src/locales/fa.json` and `src/locales/en.json`, one flat
+object per language, keyed by the English text. To add a language, add its file
+and an entry in `LANGUAGES` (`src/i18n/Languages.ts`).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+Based on the Sienna Accessibility Widget by Benny Luk (MIT License).
+The bundled OpenDyslexic font is licensed under the SIL Open Font License 1.1
+(`assets/fonts/OFL.txt`).

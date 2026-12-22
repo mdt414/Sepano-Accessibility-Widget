@@ -1,11 +1,11 @@
 import { saveUserSettings, userSettings } from "@/globals/userSettings";
 import runAccessibility from "./runAccessibility";
+import { refreshMenu } from "./menu";
 
 export default function reset() {
-    document?.querySelectorAll(".asw-selected")?.forEach(el => el?.classList?.remove("asw-selected"))
-
     userSettings.states = {};
     runAccessibility();
+    refreshMenu();
 
     saveUserSettings();
 }

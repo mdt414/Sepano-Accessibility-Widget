@@ -2,9 +2,9 @@ export default interface IToolConfig {
     id?: string,
     selector?: string,
     childrenSelector?: string[],
-    styles?: {
-        [key: string]: unknown
-    },
+    styles?: Record<string, unknown>,
     css?: string,
-    enable?: boolean
+    enable?: boolean,
+    /** Keep the tool's styles off the widget's own elements. Defaults to true. */
+    excludeWidget?: boolean
 }

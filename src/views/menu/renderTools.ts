@@ -1,6 +1,4 @@
-import { 
-    userSettings
-} from '@/globals/userSettings';
+import { userSettings } from '@/globals/userSettings';
 
 import stopAnimations from "@/tools/stopAnimations";
 import readableFont from "@/tools/readableFont";
@@ -11,20 +9,23 @@ import highlightLinks from "@/tools/highlightLinks";
 import adjustLetterSpacing from "@/tools/adjustLetterSpacing";
 import adjustLineHeight from "@/tools/adjustLineHeight";
 import adjustFontWeight from "@/tools/adjustFontWeight";
+import textColor from "@/tools/textColor";
 
 export default function renderTools() {
-    const states = userSettings?.states;
+    const states = userSettings.states;
+    const isOn = (key: string) => Boolean(states[key]);
 
-    highlightTitle(states['highlight-title']);
-    highlightLinks(states['highlight-links']);
+    highlightTitle(isOn('highlight-title'));
+    highlightLinks(isOn('highlight-links'));
 
-    adjustLetterSpacing(states['letter-spacing']);
-    adjustLineHeight(states['line-height']);
-    adjustFontWeight(states['font-weight']);
+    adjustLetterSpacing(isOn('letter-spacing'));
+    adjustLineHeight(isOn('line-height'));
+    adjustFontWeight(isOn('font-weight'));
+    textColor(states['text-color']);
 
-    readableFont(states['readable-font']);
+    readableFont(isOn('readable-font'));
 
-    readingGuide(states['readable-guide']);
-    stopAnimations(states['stop-animations']);
-    bigCursor(states['big-cursor']);
+    readingGuide(isOn('readable-guide'));
+    stopAnimations(isOn('stop-animations'));
+    bigCursor(isOn('big-cursor'));
 }

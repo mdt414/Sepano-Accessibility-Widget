@@ -1,18 +1,21 @@
 import IToolConfig from "../types/IToolConfig";
 import addStylesheet from "./addStylesheet";
 
-const browserPrefixes = ['-o-', '-ms-', '-moz-', '-webkit-', ''];
+const browserPrefixes = ['-webkit-', ''];
 const propertiesNeedPrefix = ["filter"];
 
-export function generateCSS(styles: object): string {
+/** Appended to tool selectors so page tools never restyle the widget itself. */
+export const WIDGET_EXCLUSION = ":not(.asw-container, .asw-container *)";
+
+export function generateCSS(styles?: Record<string, unknown>): string {
     let css = "";
 
-    if(styles) {
-        for(const key in styles) {
+    if (styles) {
+        for (const key in styles) {
             const prefixes = propertiesNeedPrefix.includes(key) ? browserPrefixes : [""];
             prefixes.forEach((prefix: string) => {
                 css += `${prefix}${key}:${styles[key]} !important;`;
-            })
+            });
         }
     }
 
@@ -21,35 +24,40 @@ export function generateCSS(styles: object): string {
 
 export interface IWrapCSSToSelectorArgs {
     selector: string,
-    childrenSelector: string[]
-    css: string
+    childrenSelector?: string[],
+    css: string,
+    excludeWidget?: boolean
 }
 
-export function wrapCSSToSelector({ 
+export function wrapCSSToSelector({
     selector,
     childrenSelector = [""],
-    css
+    css,
+    excludeWidget = true
 }: IWrapCSSToSelectorArgs): string {
-    let output = "";
+    return childrenSelector
+        .map(childSelector => {
+            const target = childSelector
+                ? `${selector} ${childSelector}${excludeWidget ? WIDGET_EXCLUSION : ""}`
+                : selector;
 
-    childrenSelector.forEach(childSelector => {
-        output += `${ selector } ${childSelector}{${css}}`;
-    })
-
-    return output;
+            return `${target}{${css}}`;
+        })
+        .join("");
 }
 
 export function generateCSSFromConfig(config: IToolConfig): string {
-    let output = ""
+    let output = "";
 
-    if(config) {
+    if (config) {
         output += generateCSS(config.styles);
 
-        if(output.length && config.selector) {
+        if (output.length && config.selector) {
             output = wrapCSSToSelector({
                 selector: config.selector,
                 childrenSelector: config.childrenSelector,
-                css: output
+                css: output,
+                excludeWidget: config.excludeWidget
             });
         }
 
@@ -61,17 +69,15 @@ export function generateCSSFromConfig(config: IToolConfig): string {
 
 export function injectToolCSS(config: IToolConfig) {
     const {
-        id="",
-        enable=false
+        id = "",
+        enable = false
     } = config;
 
-    const toolId = `asw-${ id }`
+    const toolId = `asw-${id}`;
 
-    if(enable) {
-        const css = generateCSSFromConfig(config);
-
+    if (enable) {
         addStylesheet({
-            css, 
+            css: generateCSSFromConfig(config),
             id: toolId
         });
     } else {

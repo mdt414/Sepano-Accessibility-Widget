@@ -1,24 +1,38 @@
 import { t } from "../../i18n/translate";
 import { $widget } from "@/views/widget/widget";
 
-function getTranslatedLabel(el: Element, defaultValue: string): string {
-    const key = el.getAttribute("data-translate") || defaultValue;
+const TRANSLATED_ATTRIBUTES = ["title", "aria-label"];
 
-    if (!el.hasAttribute("data-translate") && defaultValue) {
-        el.setAttribute("data-translate", key);
+/**
+ * Translate a piece of text. The English original is kept in a data attribute
+ * the first time, so later language changes always translate from English.
+ */
+function translate(el: Element, storeAs: string, current: string): string {
+    let key = el.getAttribute(storeAs);
+
+    if (!key) {
+        key = current.trim();
+        if (!key) {
+            return current;
+        }
+        el.setAttribute(storeAs, key);
     }
 
     return t(key);
 }
 
 export default function translateWidget(): void {
+    if (!$widget) {
+        return;
+    }
+
     $widget.querySelectorAll(".asw-card-title, .asw-translate").forEach((el) => {
-        const text = el.textContent?.trim() || "";
-        el.textContent = getTranslatedLabel(el, text);
+        el.textContent = translate(el, "data-asw-i18n", el.textContent || "");
     });
 
-    $widget.querySelectorAll<HTMLElement>("[title]").forEach((el) => {
-        const title = el.getAttribute("title") || "";
-        el.setAttribute("title", getTranslatedLabel(el, title));
+    TRANSLATED_ATTRIBUTES.forEach(attr => {
+        $widget.querySelectorAll(`[${attr}]`).forEach((el) => {
+            el.setAttribute(attr, translate(el, `data-asw-i18n-${attr}`, el.getAttribute(attr) || ""));
+        });
     });
 }
