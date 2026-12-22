@@ -14,7 +14,9 @@ import reset from "./reset";
 import { DEFAULT_LANGUAGE, ILanguage, LANGUAGES } from "../../i18n/Languages";
 
 import enableContrast from "@/tools/enableContrast";
-import { TEXT_COLORS, TEXT_COLOR_FILTERS } from "@/enum/TextColors";
+import { DARK_PAGE_TEXT_COLORS, TEXT_COLOR_FILTERS, currentTextColors } from "@/enum/TextColors";
+import { isFeatureEnabled } from "@/enum/Features";
+import { IMenuButton } from "./renderButtons";
 import { pluginConfig } from "@/globals/pluginConfig";
 import { userSettings, saveUserSettings } from "@/globals/userSettings";
 import { changeLanguage } from "@/i18n/changeLanguage";
@@ -62,10 +64,46 @@ export function syncMenuState($root: HTMLElement) {
     });
 }
 
-function renderSwatches(): string {
-    return TEXT_COLORS
-        .map(color => `<button type="button" class="asw-swatch" data-color="${color.key}" title="${color.label}" aria-label="${color.label}" aria-pressed="false" style="--asw-swatch:${color.value}">${CHECK_ICON}</button>`)
+/** Draw the text colour swatches for the page's current tone (light or dark). */
+export function renderSwatches($root: ParentNode) {
+    const $swatches = $root.querySelector<HTMLElement>(".asw-swatches");
+    if (!$swatches) {
+        return;
+    }
+
+    const colors = currentTextColors();
+    // Light swatches need a dark ring and a dark check to stand out on the white card.
+    const tone = colors === DARK_PAGE_TEXT_COLORS ? ' data-tone="light"' : "";
+
+    $swatches.innerHTML = colors
+        .map(color => `<button type="button" class="asw-swatch" data-color="${color.key}"${tone} title="${color.label}" aria-label="${color.label}" aria-pressed="false" style="--asw-swatch:${color.value}">${CHECK_ICON}</button>`)
         .join("");
+}
+
+/** Only the buttons of features the site offers. */
+function enabledButtons(buttons: IMenuButton[]): IMenuButton[] {
+    return buttons.filter(button => isFeatureEnabled(button.key));
+}
+
+/** Fill a group of buttons, or remove the group when none of its features is offered. */
+function fillItems($menu: HTMLElement, selector: string, buttons: IMenuButton[], btnClass?: string) {
+    const $items = $menu.querySelector<HTMLElement>(selector)!;
+    const enabled = enabledButtons(buttons);
+
+    if (enabled.length) {
+        $items.innerHTML = renderButtons(enabled, btnClass);
+    } else {
+        $items.remove();
+    }
+}
+
+/** Remove cards left with no controls, so the menu shows no empty headings. */
+function removeEmptyCards($menu: HTMLElement) {
+    $menu.querySelectorAll<HTMLElement>(".asw-card").forEach($card => {
+        if (!$card.querySelector("button, select")) {
+            $card.remove();
+        }
+    });
 }
 
 function trapFocus(event: KeyboardEvent, $panel: HTMLElement) {
@@ -101,10 +139,20 @@ export default function renderMenu(): HTMLElement {
         $menu.style.left = 'auto';
     }
 
-    $menu.querySelector(".content")!.innerHTML = renderButtons(ContentButtons);
-    $menu.querySelector(".tools")!.innerHTML = renderButtons(ToolButtons, 'asw-tools');
-    $menu.querySelector(".contrast")!.innerHTML = renderButtons(FilterButtons, 'asw-filter');
-    $menu.querySelector(".asw-swatches")!.innerHTML = renderSwatches();
+    // *** Only the features the site offers ***
+    fillItems($menu, ".asw-items.content", ContentButtons);
+    fillItems($menu, ".asw-items.tools", ToolButtons, 'asw-tools');
+    fillItems($menu, ".asw-items.contrast", FilterButtons, 'asw-filter');
+
+    if (!isFeatureEnabled("font-size")) {
+        $menu.querySelector(".asw-adjust-font:not(.asw-text-color)")?.remove();
+    }
+
+    if (isFeatureEnabled(TEXT_COLOR_KEY)) {
+        renderSwatches($menu);
+    } else {
+        $menu.querySelector(".asw-text-color")?.remove();
+    }
 
     // *** Language: only offered when the site allows visitors to switch ***
     const $lang = $menu.querySelector<HTMLSelectElement>("#asw-language")!;
@@ -119,6 +167,14 @@ export default function renderMenu(): HTMLElement {
         });
     } else {
         $lang.closest(".asw-card")?.remove();
+    }
+
+    // The footer's reset button is not a feature: count only real controls.
+    const $footer = $menu.querySelector(".asw-menu-reset-footer-btn")?.closest<HTMLElement>(".asw-card");
+    $footer?.remove();
+    removeEmptyCards($menu);
+    if ($footer) {
+        $menu.querySelector(".asw-menu-content")!.appendChild($footer);
     }
 
     // *** Close / reset ***
@@ -157,24 +213,28 @@ export default function renderMenu(): HTMLElement {
     });
 
     // *** Text colour: one at a time; pressing the chosen one again turns it off ***
-    $menu.querySelectorAll<HTMLElement>(".asw-swatch").forEach((el) => {
-        el.addEventListener("click", () => {
-            const color = el.dataset.color || "";
-            const isSelected = userSettings.states[TEXT_COLOR_KEY] !== color;
+    // Delegated: the swatches are redrawn when the page switches between light and dark.
+    $menu.querySelector(".asw-swatches")?.addEventListener("click", (event) => {
+        const el = (event.target as Element).closest<HTMLElement>(".asw-swatch");
+        if (!el) {
+            return;
+        }
 
-            userSettings.states[TEXT_COLOR_KEY] = isSelected ? color : false;
+        const color = el.dataset.color || "";
+        const isSelected = userSettings.states[TEXT_COLOR_KEY] !== color;
 
-            // A text colour on top of dark contrast could be dark on black: turn that filter off.
-            const contrast = userSettings.states.contrast;
-            if (isSelected && contrast && TEXT_COLOR_FILTERS.includes(contrast)) {
-                userSettings.states.contrast = false;
-                enableContrast(false);
-            }
+        userSettings.states[TEXT_COLOR_KEY] = isSelected ? color : false;
 
-            renderTools();
-            syncMenuState($container);
-            saveUserSettings();
-        });
+        // A text colour on top of dark contrast could be dark on black: turn that filter off.
+        const contrast = userSettings.states.contrast;
+        if (isSelected && contrast && TEXT_COLOR_FILTERS.includes(contrast)) {
+            userSettings.states.contrast = false;
+            enableContrast(false);
+        }
+
+        renderTools();
+        syncMenuState($container);
+        saveUserSettings();
     });
 
     // *** Toggle buttons ***

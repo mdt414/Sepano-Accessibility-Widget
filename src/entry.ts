@@ -4,6 +4,7 @@
  */
 import { init, InitOptions } from "./index";
 import { getScriptDataAttribute, getScriptSrc } from "./utils/getScriptDataAttribute";
+import { normalizeFeatures } from "./enum/Features";
 
 /** The font ships next to the script, in fonts/. data-asw-font-url overrides it. */
 function getFontUrl(): string | undefined {
@@ -50,7 +51,11 @@ function readOptions(): InitOptions {
         offset: getOffset(),
         size: size > 0 ? size : undefined,
         fontUrl: getFontUrl(),
-        allowLanguageChange: allowLanguageChange !== null && allowLanguageChange !== "false"
+        allowLanguageChange: allowLanguageChange !== null && allowLanguageChange !== "false",
+        // Comma-separated feature keys; empty or missing = all features.
+        features: normalizeFeatures(getScriptDataAttribute("features")),
+        primaryColor: getScriptDataAttribute("primary-color") || undefined,
+        accentColor: getScriptDataAttribute("accent-color") || undefined
     };
 }
 

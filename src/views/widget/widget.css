@@ -8,6 +8,9 @@
     --asw-mist: #F1F6F4;
     --asw-border: #D6E1DC;
     --asw-tint: #E6F8EF;
+    /* Text on the accent colour, and the accent's hover shade (recomputed for site colours). */
+    --asw-on-accent: #0B1B28;
+    --asw-accent-hover: #69EBAD;
     /* Yekan Bakh is used when the site loads it (it is licensed per site, so it is not bundled). */
     --asw-font: "Yekan Bakh", Inter, system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
 }
@@ -105,5 +108,13 @@
         /* Smaller on phones, but never under 44px (WCAG 2.5.5 AAA). */
         width: max(44px, calc(var(--asw-size, 58px) * 0.8));
         height: max(44px, calc(var(--asw-size, 58px) * 0.8));
+    }
+}
+
+/* Printed pages carry no widget button or reading guide. */
+@media print {
+    .asw-container,
+    .asw-rg {
+        display: none !important;
     }
 }

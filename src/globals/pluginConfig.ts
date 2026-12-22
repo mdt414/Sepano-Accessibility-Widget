@@ -20,6 +20,12 @@ export interface IPluginConfig {
     size: number;
     /** URL of OpenDyslexic-Regular.woff2. Without it the dyslexia font falls back to system fonts. */
     fontUrl?: string;
+    /** Feature keys to offer (see enum/Features). Not set = all features. */
+    features?: string[];
+    /** Custom primary colour (#rrggbb): header, button, labels, focus rings. Not set = Sepano navy. */
+    primaryColor?: string;
+    /** Custom accent colour (#rrggbb): selection, main action, button edge. Not set = Sepano green. */
+    accentColor?: string;
 }
 
 export const pluginConfig: IPluginConfig = {
@@ -28,5 +34,8 @@ export const pluginConfig: IPluginConfig = {
     position: "bottom-left",
     offset: [20, 20],
     size: 58,
-    fontUrl: undefined
+    fontUrl: undefined,
+    features: undefined,
+    primaryColor: undefined,
+    accentColor: undefined
 };
