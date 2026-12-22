@@ -1,0 +1,854 @@
+{
+ "widgetSha256": "e0a56e00ddb8dbd9dcfe5bea6531e8bb5c224f622b23abcd77a66e8303d87db0",
+ "chrome": "159.0.8154.113",
+ "axe": "4.14.1",
+ "results": [
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "menu closed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "menu closed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "2.1.1",
+   "check": "widget button reached with Tab",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "2.1.1",
+   "check": "widget button reached with Tab",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "2.4.3",
+   "check": "focus moves into the dialog",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "2.4.3",
+   "check": "focus moves into the dialog",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "menu open",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "menu open",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, menu open",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, menu open",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "2.1.3",
+   "check": "all 24 controls reached with Tab",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "2.4.7 / 2.4.12 / 2.4.13",
+   "check": "each focused control is fully visible with an unclipped 2px+ ring",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "page": "en",
+   "criterion": "2.1.3",
+   "check": "all 25 controls reached with Tab",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "2.4.7 / 2.4.12 / 2.4.13",
+   "check": "each focused control is fully visible with an unclipped 2px+ ring",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "page": "fa",
+   "criterion": "2.4.3",
+   "check": "Tab wraps inside the dialog",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "2.4.3",
+   "check": "Tab wraps inside the dialog",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "2.5.5",
+   "check": "targets at least 44 by 44 px",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "2.5.5",
+   "check": "targets at least 44 by 44 px",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "4.1.3",
+   "check": "font size change is in a live region",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "2.1.2",
+   "check": "Escape closes and returns focus to the button",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "privacy",
+   "check": "no requests to other servers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "4.1.3",
+   "check": "font size change is in a live region",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "2.1.2",
+   "check": "Escape closes and returns focus to the button",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "privacy",
+   "check": "no requests to other servers",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"black\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"black\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"black\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"black\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"blue\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"blue\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"blue\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"blue\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"green\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"green\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"green\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"green\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"red\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"red\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"red\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"red\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"purple\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-color=\"purple\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"purple\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-color=\"purple\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"highlight-title\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"highlight-title\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"highlight-title\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"highlight-title\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"highlight-links\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"highlight-links\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"highlight-links\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"highlight-links\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"letter-spacing\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"readable-font\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"letter-spacing\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"readable-font\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"line-height\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"letter-spacing\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"line-height\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"letter-spacing\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"line-height\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"font-weight\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"line-height\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"font-weight\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"font-weight\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"dark-contrast\"]",
+   "pass": true,
+   "detail": "needs review: color-contrast(1)"
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"font-weight\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"dark-contrast\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"light-contrast\"]",
+   "pass": true,
+   "detail": "needs review: color-contrast(1)"
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"dark-contrast\"]",
+   "pass": true,
+   "detail": "needs review: color-contrast(3)"
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"light-contrast\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"dark-contrast\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"high-contrast\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"light-contrast\"]",
+   "pass": true,
+   "detail": "needs review: color-contrast(3)"
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"high-contrast\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"light-contrast\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"high-saturation\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"high-contrast\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"high-saturation\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"high-contrast\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"low-saturation\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"high-saturation\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"low-saturation\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"high-saturation\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"monochrome\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"low-saturation\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"monochrome\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"low-saturation\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"monochrome\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"readable-guide\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"monochrome\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"readable-guide\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"readable-guide\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"readable-guide\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "2.5.7",
+   "check": "reading guide moves with a tap, without dragging",
+   "pass": true,
+   "detail": "top band 180px"
+  },
+  {
+   "page": "fa",
+   "criterion": "2.1.1 / 2.1.3",
+   "check": "reading guide can be used from the keyboard",
+   "pass": true,
+   "detail": "{\"shown\":true,\"first\":true,\"last\":true}"
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"stop-animations\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"stop-animations\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "2.5.7",
+   "check": "reading guide moves with a tap, without dragging",
+   "pass": true,
+   "detail": "top band 180px"
+  },
+  {
+   "page": "en",
+   "criterion": "2.1.1 / 2.1.3",
+   "check": "reading guide can be used from the keyboard",
+   "pass": true,
+   "detail": "{\"shown\":true,\"first\":true,\"last\":true}"
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"big-cursor\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"stop-animations\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"big-cursor\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"stop-animations\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "option on: [data-key=\"big-cursor\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.3 / 1.4.6",
+   "check": "text contrast, option on: [data-key=\"big-cursor\"]",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.10",
+   "check": "no horizontal scrolling at 320x640",
+   "pass": true,
+   "detail": "{\"page\":0,\"menu\":0,\"over\":0,\"room\":576}"
+  },
+  {
+   "page": "fa",
+   "criterion": "axe",
+   "check": "menu open at 320px",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.10",
+   "check": "no horizontal scrolling at 320x640",
+   "pass": true,
+   "detail": "{\"page\":0,\"menu\":0,\"over\":0,\"room\":576}"
+  },
+  {
+   "page": "en",
+   "criterion": "axe",
+   "check": "menu open at 320px",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.10",
+   "check": "no horizontal scrolling at 320x256",
+   "pass": true,
+   "detail": "{\"page\":0,\"menu\":0,\"over\":0,\"room\":192}"
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.10",
+   "check": "no horizontal scrolling at 320x256",
+   "pass": true,
+   "detail": "{\"page\":0,\"menu\":0,\"over\":0,\"room\":192}"
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.10",
+   "check": "no horizontal scrolling at 640x400",
+   "pass": true,
+   "detail": "{\"page\":0,\"menu\":0,\"over\":-140,\"room\":336}"
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.10",
+   "check": "no horizontal scrolling at 640x400",
+   "pass": true,
+   "detail": "{\"page\":0,\"menu\":0,\"over\":-140,\"room\":336}"
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.12",
+   "check": "no tile text cut off with WCAG text spacing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.12",
+   "check": "no tile text cut off with WCAG text spacing",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "1.4.4",
+   "check": "advisory: no tile text cut off with text-only 200% (browser zoom is covered by the reflow checks)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "1.4.4",
+   "check": "advisory: no tile text cut off with text-only 200% (browser zoom is covered by the reflow checks)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "fa",
+   "criterion": "high contrast",
+   "check": "icons stay visible on a black high-contrast theme",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en",
+   "criterion": "high contrast",
+   "check": "icons stay visible on a black high-contrast theme",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "page": "en page, fa menu",
+   "criterion": "3.1.2",
+   "check": "widget button says which language its name is in",
+   "pass": true,
+   "detail": ""
+  }
+ ]
+}

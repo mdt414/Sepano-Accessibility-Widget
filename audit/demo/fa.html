@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحه نمایشی ابزارک دسترس‌پذیری سپانو، نسخه ۳٫۱٫۱</title>
+<link rel="stylesheet" href="demo.css">
+<script src="widget/sepano-accessibility.umd.js" defer data-asw-lang="fa"></script>
+</head>
+<body>
+<a class="skip" href="#main">پرش به محتوای اصلی</a>
+<header>
+<nav aria-label="پیوندهای صفحه"><ul>
+<li><a href="#intro">معرفی</a></li>
+<li><a href="#table">جدول</a></li>
+<li><a href="#form">فرم</a></li>
+<li><a href="en.html" lang="en" hreflang="en">English</a></li>
+</ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<h1 id="intro">صفحه نمایشی ابزارک دسترس‌پذیری سپانو</h1>
+<p>این صفحه برای ارزیابی ابزارک ساخته شده است. دکمه ابزارک در پایین صفحه، سمت چپ قرار دارد.</p>
+<p>متن، پیوند، جدول و فرم این صفحه ساده است تا اثر هر گزینه منو روی آن به‌روشنی دیده شود. برای نمونه، <a href="#table">به جدول ساعت کار بروید</a> و سپس اندازه متن را تغییر دهید.</p>
+<h2 id="table">ساعت کار</h2>
+<table>
+<caption>ساعت کار در روزهای هفته</caption>
+<thead><tr><th scope="col">روز</th><th scope="col">ساعت</th></tr></thead>
+<tbody><tr><th scope="row">شنبه تا چهارشنبه</th><td>۸ تا ۱۶</td></tr><tr><th scope="row">پنجشنبه</th><td>۸ تا ۱۲</td></tr></tbody>
+</table>
+<h2 id="form">فرم نمونه</h2>
+<form novalidate data-ok="نام وارد شد." data-error="خطا: نام را وارد کنید.">
+<label for="name">نام و نام خانوادگی</label>
+<input id="name" name="name" type="text" autocomplete="name" aria-describedby="msg">
+<button type="submit">بررسی نام</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<footer><p>نسخه ابزارک: ۳٫۱٫۱</p></footer>
+<script src="demo.js"></script>
+</body>
+</html>

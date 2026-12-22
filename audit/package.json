@@ -1,0 +1,7 @@
+{
+  "name": "sepano-accessibility-widget-audit",
+  "private": true,
+  "type": "module",
+  "scripts": { "audit": "node run-checks.mjs" },
+  "dependencies": { "axe-core": "4.14.1", "playwright-core": "1.56.1" }
+}

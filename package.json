@@ -1,6 +1,6 @@
 {
   "name": "sepano-accessibility-widget",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "description": "Sepano: accessibility widget for websites",
   "main": "dist/sepano-accessibility.cjs.js",
   "module": "dist/sepano-accessibility.esm.js",

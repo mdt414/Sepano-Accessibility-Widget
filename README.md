@@ -22,7 +22,9 @@ and the dyslexia font are all served from your own site.
   dark or light contrast, which set their own text colour.
 - **Color:** monochrome, low and high saturation, high contrast, light and
   dark contrast.
-- **Tools:** big cursor, stop animations, reading guide (mouse, pen and touch).
+- **Tools:** big cursor, stop animations, reading guide (mouse, pen, touch and
+  keyboard: the arrow keys scroll the text through the strip, and move the strip
+  at the first and last lines; Tab brings it to the focused element).
 - **Persian and English menus.** Persian is the default and is laid out right
   to left. The site picks the language; visitors can only switch it when the
   site allows it.
@@ -44,7 +46,9 @@ Checked on Persian and English pages, with the menu closed and open:
 
 - **WCAG 2.2 AAA:** no violations in axe-core (including 7:1 contrast and
   44×44px targets); Lighthouse accessibility score 100. Focus is always
-  visible, and every option says whether it is on.
+  visible, and every option says whether it is on. axe skips many Persian
+  strings in its contrast rules, so `audit/run-checks.mjs` also measures the
+  contrast of every visible text itself.
 - **W3C markup and CSS:** the widget's rendered HTML and all the CSS it adds
   (its own and the page tools') validate without errors. Its styles go in
   `<head>`, not inside the page body.
@@ -210,7 +214,7 @@ npm run check      # lint + typecheck + build, as in CI
 ```
 
 `dist/` is not committed. Installing the package from git (for example
-`npm install github:mdt414/Sepano-Accessibility-Widget#v3.1.0`) builds it
+`npm install github:mdt414/Sepano-Accessibility-Widget#v3.1.1`) builds it
 through the `prepare` script.
 
 Translations are in `src/locales/fa.json` and `src/locales/en.json`, one flat

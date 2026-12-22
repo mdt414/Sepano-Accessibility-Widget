@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sepano Accessibility Widget demo page, version 3.1.1</title>
+<link rel="stylesheet" href="demo.css">
+<script src="widget/sepano-accessibility.umd.js" defer data-asw-lang="en"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header>
+<nav aria-label="On this page"><ul>
+<li><a href="#intro">Introduction</a></li>
+<li><a href="#table">Table</a></li>
+<li><a href="#form">Form</a></li>
+<li><a href="fa.html" lang="fa" hreflang="fa">فارسی</a></li>
+</ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<h1 id="intro">Sepano Accessibility Widget demo page</h1>
+<p>This page exists to evaluate the widget. Its button is at the bottom left of the page.</p>
+<p>The text, link, table and form are simple, so the effect of each menu option is easy to see. For example, <a href="#table">go to the opening hours table</a> and then change the text size.</p>
+<h2 id="table">Opening hours</h2>
+<table>
+<caption>Opening hours by day</caption>
+<thead><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+<tbody><tr><th scope="row">Saturday to Wednesday</th><td>8:00 to 16:00</td></tr><tr><th scope="row">Thursday</th><td>8:00 to 12:00</td></tr></tbody>
+</table>
+<h2 id="form">Sample form</h2>
+<form novalidate data-ok="A name was entered." data-error="Error: enter a name.">
+<label for="name">Full name</label>
+<input id="name" name="name" type="text" autocomplete="name" aria-describedby="msg">
+<button type="submit">Check the name</button>
+<p id="msg" role="status"></p>
+</form>
+</main>
+<footer><p>Widget version: 3.1.1</p></footer>
+<script src="demo.js"></script>
+</body>
+</html>
