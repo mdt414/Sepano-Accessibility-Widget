@@ -1,4 +1,4 @@
-import renderMenu, { syncMenuState } from "./renderMenu";
+import renderMenu, { renderSwatches, syncMenuState } from "./renderMenu";
 import translateWidget from "./translateWidget";
 import { $widget } from "../widget/widget";
 import { userSettings } from "@/globals/userSettings";
@@ -21,6 +21,11 @@ export function isMenuOpen(): boolean {
 }
 
 export function openMenu() {
+    // No widget (no features offered): there is no menu to open.
+    if (!$widget) {
+        return;
+    }
+
     if (!$menu) {
         $menu = renderMenu();
     }
@@ -66,6 +71,17 @@ export function refreshMenu() {
     }
 }
 
+/** Redraw the text colour swatches for the page's current tone (light or dark). */
+export function refreshTextColors() {
+    if (!$menu) {
+        return;
+    }
+
+    renderSwatches($menu);
+    translateWidget();
+    syncMenuState($menu);
+}
+
 /** Apply the current UI language to the menu: direction, lang and language-dependent options. */
 export function updateMenuLanguage() {
     const $panel = getPanel();
@@ -86,5 +102,16 @@ export function updateMenuLanguage() {
     const $readableFont = $panel.querySelector<HTMLElement>('.asw-btn[data-key="readable-font"]');
     if ($readableFont) {
         $readableFont.hidden = isCursivePage();
+
+        // Hide a group, and then a card, left with nothing to press.
+        const $items = $readableFont.closest<HTMLElement>(".asw-items");
+        if ($items) {
+            $items.hidden = !$items.querySelector(".asw-btn:not([hidden])");
+        }
+        const $card = $readableFont.closest<HTMLElement>(".asw-card");
+        if ($card) {
+            $card.hidden = !Array.from($card.querySelectorAll<HTMLElement>("button, select"))
+                .some($el => !$el.closest("[hidden]"));
+        }
     }
 }

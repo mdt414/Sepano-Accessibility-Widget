@@ -14,8 +14,12 @@ and the dyslexia font are all served from your own site.
 - **Content:** font size (50–200%), bold text, line height, text spacing,
   dyslexia font, highlighted links and headings.
 - **Text color:** five text colours (black, blue, green, red, purple), each
-  at least 8:1 on white. Links keep their own colour. It cannot be combined
-  with dark or light contrast, which set their own text colour.
+  at least 8:1 on white. On a dark page (dark mode) the menu offers five light
+  colours instead (white, light blue, light green, pink, lavender), each at
+  least 9:1 on Bootstrap's dark background, and it switches set when the site
+  switches mode. A colour from the other set is kept but not applied until the
+  page matches again. Links keep their own colour. It cannot be combined with
+  dark or light contrast, which set their own text colour.
 - **Color:** monochrome, low and high saturation, high contrast, light and
   dark contrast.
 - **Tools:** big cursor, stop animations, reading guide (mouse, pen and touch).
@@ -25,6 +29,10 @@ and the dyslexia font are all served from your own site.
 - **Persian/Arabic-aware:** on pages in a joined script, "text spacing" widens
   the space between words instead of between letters (which would break the
   joins), and the Latin-only dyslexia font is not offered.
+- **Site-chosen features:** the site can offer only some features (see
+  [Choosing features](#choosing-features)); the rest are not drawn, and a
+  visitor's saved choice of a feature the site no longer offers is dropped.
+- **Hidden when printing.**
 - **Accessible itself:** the menu is a keyboard-operable dialog (focus moves
   into it, Tab stays inside, Escape closes it), toggles announce their on/off
   state, and the font size change is announced to screen readers. See
@@ -62,6 +70,20 @@ green edge, a navy menu header, Mist background, white cards, and Sepano
 green for selected options and the main action. Colours are CSS variables on
 `.asw-container` (see `src/views/widget/widget.css`); every text/background
 pair meets WCAG AAA (7:1 or more).
+
+A site can use its own two colours instead (`data-asw-primary-color` and
+`data-asw-accent-color`, as `#rrggbb`):
+
+- **Primary** (header, button, labels, focus rings) must reach 7:1 against
+  white and the Mist background `#F1F6F4`.
+- **Accent** (selected options, the reset button, the button's edge) must reach
+  7:1 against white or against dark text `#0B1B28`; the widget picks whichever
+  text colour passes.
+
+The hover shade, the tint behind selected options and the focus colour on the
+header are worked out from the two so they keep AAA contrast. A colour that
+does not pass is ignored (with a console warning) and the Sepano colour is
+used, so the widget never drops below AAA.
 
 The menu uses **Yekan Bakh** when the page has loaded it (the **FaNum** cut,
 with Persian digits, when the menu is in Persian), then Inter, then the
@@ -101,6 +123,9 @@ Set options as `data-asw-*` attributes on the script tag:
 | `data-asw-offset` | `20,20` | Distance from the screen edges in px, as `x,y` (one value sets both). |
 | `data-asw-size` | `58` | Button size in px (44–200; never below 44px, the WCAG AAA target size). |
 | `data-asw-font-url` | `fonts/OpenDyslexic-Regular.woff2` next to the script | Where the dyslexia font is served from. |
+| `data-asw-features` | not set (all) | Comma-separated feature keys to offer (see [Choosing features](#choosing-features)). Unknown keys are ignored. If none of the keys is known, the widget is not shown. |
+| `data-asw-primary-color` | Sepano navy `#182F3F` | Main colour, `#rrggbb` (see [Look and fonts](#look-and-fonts)). |
+| `data-asw-accent-color` | Sepano green `#3FCF8A` | Accent colour, `#rrggbb`. |
 
 Example for a Persian site (Persian menu, no language list):
 
@@ -118,8 +143,30 @@ Example for an English site where visitors may switch to Persian:
         data-asw-allow-language-change></script>
 ```
 
+Example offering only some features, in the site's own colours:
+
+```html
+<script src="/assets/sepano/sepano-accessibility.umd.js" defer
+        data-asw-features="font-size,text-color,dark-contrast,stop-animations"
+        data-asw-primary-color="#5B2A86"
+        data-asw-accent-color="#F2B705"></script>
+```
+
 The page's own `<html lang>` does not change the menu language. It is still
 read to adapt tools to Persian/Arabic text (see above).
+
+### Choosing features
+
+| Menu group | Keys |
+|---|---|
+| Content | `font-size`, `text-color`, `highlight-title`, `highlight-links`, `readable-font`, `letter-spacing`, `line-height`, `font-weight` |
+| Color | `dark-contrast`, `light-contrast`, `high-contrast`, `high-saturation`, `low-saturation`, `monochrome` |
+| Tools | `readable-guide`, `stop-animations`, `big-cursor` |
+
+These keys are a stable contract: they will not be renamed. A group with no
+offered feature is left out of the menu. `readable-font` is never shown on
+Persian/Arabic pages, so a site that offers only that feature on such pages
+shows a menu with just the reset button.
 
 ### JavaScript API
 
@@ -147,7 +194,8 @@ init({
 ```
 
 `init()` accepts the same options as the attributes above (`lang`,
-`allowLanguageChange`, `position`, `offset`, `size`, `fontUrl`) and returns a promise of the
+`allowLanguageChange`, `position`, `offset`, `size`, `fontUrl`, `features` as an
+array of keys, `primaryColor`, `accentColor`) and returns a promise of the
 `SepanoPlugin` API. Calling it more than once adds only one widget.
 
 ## Development
@@ -160,6 +208,10 @@ npm run lint
 npm run typecheck
 npm run check      # lint + typecheck + build, as in CI
 ```
+
+`dist/` is not committed. Installing the package from git (for example
+`npm install github:mdt414/Sepano-Accessibility-Widget#v3.1.0`) builds it
+through the `prepare` script.
 
 Translations are in `src/locales/fa.json` and `src/locales/en.json`, one flat
 object per language, keyed by the English text. To add a language, add its file

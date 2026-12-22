@@ -5,6 +5,7 @@ import { toggleMenu } from "../menu/menu";
 import translateWidget from "../menu/translateWidget";
 
 import { pluginConfig } from "@/globals/pluginConfig";
+import { colorVariables } from "@/utils/colors";
 
 const DEFAULT_SIZE = 58;
 const MIN_SIZE = 44;
@@ -15,6 +16,12 @@ export let $widget: HTMLElement;
 export function renderWidget() {
     $widget = document.createElement("div");
     $widget.classList.add("asw-container");
+
+    // Site colours: only set when given and readable, otherwise the Sepano colours in widget.css apply.
+    const colors = colorVariables(pluginConfig.primaryColor, pluginConfig.accentColor);
+    for (const [name, value] of Object.entries(colors)) {
+        $widget.style.setProperty(name, value);
+    }
     // Styles go in <head>: a <style> inside <div> fails W3C markup validation.
     addStylesheet({ id: "asw-widget-style", css });
     $widget.innerHTML = template;

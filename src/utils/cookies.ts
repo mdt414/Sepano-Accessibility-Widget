@@ -19,5 +19,8 @@ export function getCookie(name: string): string {
 export function setCookie(name: string, value: string, days = 365) {
     const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString();
 
-    document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)};expires=${expires};path=/;SameSite=Lax`;
+    // Secure on HTTPS pages, so the cookie is never sent over plain HTTP.
+    const secure = location.protocol === "https:" ? ";Secure" : "";
+
+    document.cookie = `${encodeURIComponent(name)}=${encodeURIComponent(value)};expires=${expires};path=/;SameSite=Lax${secure}`;
 }

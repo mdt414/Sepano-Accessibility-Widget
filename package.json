@@ -1,6 +1,6 @@
 {
   "name": "sepano-accessibility-widget",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Sepano: accessibility widget for websites",
   "main": "dist/sepano-accessibility.cjs.js",
   "module": "dist/sepano-accessibility.esm.js",
@@ -16,6 +16,7 @@
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "check": "npm run lint && npm run typecheck && npm run build",
+    "prepare": "npm run build",
     "prepublishOnly": "npm run check"
   },
   "repository": {

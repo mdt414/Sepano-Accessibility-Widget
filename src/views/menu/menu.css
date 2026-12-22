@@ -120,12 +120,12 @@
     font-weight: 700 !important;
     padding: 16px !important;
     background: var(--asw-green) !important;
-    color: var(--asw-deep-navy) !important;
+    color: var(--asw-on-accent) !important;
     line-height: 1 !important;
 }
 
 .asw-menu-reset.asw-menu-reset-footer-btn:hover {
-    background: var(--asw-mint) !important;
+    background: var(--asw-accent-hover) !important;
 }
 
 .asw-menu-reset.asw-menu-reset-footer-btn:focus-visible {
@@ -231,7 +231,7 @@
 .asw-btn.asw-selected:after {
     content: '';
     display: inline-block;
-    background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2224px%22%20viewBox%3D%220%20-960%20960%20960%22%20width%3D%2224px%22%20fill%3D%22%2369EBAD%22%3E%3Cpath%20d%3D%22M382-240%20154-468l57-57%20171%20171%20367-367%2057%2057-424%20424Z%22%2F%3E%3C%2Fsvg%3E');
+    background-image: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%2224px%22%20viewBox%3D%220%20-960%20960%20960%22%20width%3D%2224px%22%20fill%3D%22%23FFFFFF%22%3E%3Cpath%20d%3D%22M382-240%20154-468l57-57%20171%20171%20367-367%2057%2057-424%20424Z%22%2F%3E%3C%2Fsvg%3E');
     background-size: contain;
     background-repeat: no-repeat;
     background-origin: content-box;
@@ -361,6 +361,24 @@
 
 .asw-swatch.asw-selected:hover {
     box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--asw-navy);
+}
+
+/* Light swatches (dark pages): a dark ring so they stand out on the white card, and a dark check. */
+.asw-swatch[data-tone="light"] {
+    box-shadow: inset 0 0 0 2px #212529;
+}
+
+.asw-adjust-font .asw-swatch[data-tone="light"] svg {
+    fill: #0B1B28 !important;
+}
+
+.asw-swatch[data-tone="light"].asw-selected,
+.asw-swatch[data-tone="light"].asw-selected:hover {
+    box-shadow: inset 0 0 0 2px #212529, 0 0 0 3px #fff, 0 0 0 6px var(--asw-navy);
+}
+
+.asw-swatch[data-tone="light"]:hover {
+    box-shadow: inset 0 0 0 2px #212529, 0 0 0 3px #fff, 0 0 0 5px var(--asw-green);
 }
 
 .asw-swatch:focus-visible {
