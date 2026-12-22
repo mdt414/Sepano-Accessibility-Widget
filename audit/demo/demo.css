@@ -1,0 +1,19 @@
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#182F3F;font:1.125rem/1.9 "Yekan Bakh FaNum",Inter,system-ui,Tahoma,sans-serif}
+header,main,footer{max-width:44rem;margin-inline:auto;padding:1rem}
+footer{padding-block-end:6rem}
+nav ul{display:flex;flex-wrap:wrap;gap:.5rem 1rem;list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}
+a{color:#17496B;text-decoration:underline}
+h1,h2{line-height:1.5;margin-block:2rem 1rem}
+p{margin-block:0 1.7rem}
+table{border-collapse:collapse;width:100%}
+caption{text-align:start;font-weight:700;padding-block:.5rem}
+th,td{border:1px solid #577389;padding:.6rem;text-align:start}
+label{display:block;font-weight:700}
+input,button{font:inherit;color:inherit;min-height:48px;padding:.3rem 1rem;border:2px solid #182F3F;border-radius:8px;background:#fff;max-width:100%}
+form button{background:#182F3F;color:#fff;margin-block-start:.75rem;display:block}
+:focus-visible{outline:3px solid #182F3F;outline-offset:3px}
+main:focus{outline:none}
+.skip{position:absolute;inset-block-start:-10rem;inset-inline-start:1rem;background:#fff;padding:.75rem;z-index:10}
+.skip:focus{inset-block-start:1rem}

@@ -172,9 +172,10 @@
 /* *** Tool buttons *** */
 
 .asw-btn {
-    aspect-ratio: 6 / 5;
+    /* A minimum, not a fixed shape: the tile grows when the visitor enlarges text only. */
+    min-height: 120px;
     border-radius: 12px;
-    padding: 0 12px;
+    padding: 8px 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -393,6 +394,8 @@
     overflow-y: auto;
     overflow-x: hidden;
     padding: 24px 0 8px;
+    /* Room for the focus ring when Tab scrolls a control into view (WCAG 2.4.13). */
+    scroll-padding: 16px;
 }
 
 .asw-overlay {
@@ -428,5 +431,33 @@
     .asw-adjust-font .asw-plus,
     .asw-adjust-font .asw-minus {
         transition: none !important;
+    }
+}
+
+/* Windows high contrast: the browser drops our backgrounds, so keep the swatches'
+   colours and show the selected options with system colours. */
+@media (forced-colors: active) {
+    /* SVG fills are not replaced by the browser: navy icons would vanish on a black theme. */
+    .asw-menu-header svg,
+    .asw-btn svg,
+    .asw-btn.asw-selected svg,
+    .asw-adjust-font .asw-label svg,
+    .asw-adjust-font .asw-plus svg,
+    .asw-adjust-font .asw-minus svg {
+        fill: CanvasText !important;
+    }
+
+    .asw-swatch {
+        forced-color-adjust: none;
+        border: 2px solid CanvasText !important;
+    }
+
+    .asw-btn.asw-selected {
+        outline: 3px solid Highlight;
+        outline-offset: -5px;
+    }
+
+    .asw-btn.asw-selected:after {
+        forced-color-adjust: none;
     }
 }

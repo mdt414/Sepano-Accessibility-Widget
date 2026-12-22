@@ -1,5 +1,7 @@
 import { t } from "../../i18n/translate";
 import { $widget } from "@/views/widget/widget";
+import { userSettings } from "@/globals/userSettings";
+import { DEFAULT_LANGUAGE } from "@/i18n/Languages";
 
 const TRANSLATED_ATTRIBUTES = ["title", "aria-label"];
 
@@ -25,6 +27,9 @@ export default function translateWidget(): void {
     if (!$widget) {
         return;
     }
+
+    // The menu may be in another language than the page: tell screen readers (WCAG 3.1.2).
+    $widget.querySelector(".asw-menu-btn")?.setAttribute("lang", userSettings.lang || DEFAULT_LANGUAGE);
 
     $widget.querySelectorAll(".asw-card-title, .asw-translate").forEach((el) => {
         el.textContent = translate(el, "data-asw-i18n", el.textContent || "");
